@@ -16,6 +16,7 @@ from shared.db import list_findings, list_proposals_for_finding
 from shared.patch_fingerprint import patch_digest
 from shared.patch_validation import preview_replace, safe_target
 from shared.paths import validate_remote_path
+from shared.redaction import redact
 
 mcp = MCPServer("patch-security")
 ROOT = Path(__file__).resolve().parent
@@ -52,7 +53,7 @@ def _finding_rows(severity: str | None, limit: int) -> list[dict]:
             "file": finding.file,
             "line_start": finding.line_start,
             "line_end": finding.line_end,
-            "description": finding.description[:700],
+            "description": redact(finding.description[:700]),
             "cwe": finding.cwe,
             "confidence": finding.confidence,
         })
@@ -70,8 +71,8 @@ def _proposals_for(finding_id: str) -> list[dict]:
         "rank": p.rank,
         "strategy": p.strategy.value,
         "title": p.title,
-        "rationale": p.rationale[:1000],
-        "tradeoffs": p.tradeoffs[:1000],
+        "rationale": redact(p.rationale[:1000]),
+        "tradeoffs": redact(p.tradeoffs[:1000]),
         "breaking_change_risk": p.breaking_change_risk.value,
         "patch_count": len(p.patches),
     } for p in proposals]
