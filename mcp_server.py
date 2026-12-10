@@ -10,7 +10,7 @@ import sqlite3
 from pathlib import Path
 from uuid import UUID
 
-from mcp.server.mcpserver import MCPServer
+from mcp.server import MCPServer
 
 from shared.db import list_findings, list_proposals_for_finding
 from shared.patch_fingerprint import patch_digest
