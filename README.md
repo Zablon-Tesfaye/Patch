@@ -61,3 +61,7 @@ Fill in `NIM_ENDPOINT` and `NIM_API_KEY` in `.env` once Brev is provisioned.
 - **PRs need one approval** before merging into `main`.
 - **Squash-merge PRs** to keep `main` history clean.
 - **Commit messages: short and imperative** — `add finding schema`, not `added finding schema`.
+
+## MCP integration (local, read-only)
+
+The optional [MCP server](mcp_server.py) exposes stored security findings, ranked fix descriptions, and demo-repository patch preflight validation to a trusted AI host. It never applies fixes or grants approvals; the existing review-and-commit workflow remains the only write path. Install dependencies and run `python mcp_server.py` as a local stdio process. See [MCP setup and security notes](docs/mcp.md).
